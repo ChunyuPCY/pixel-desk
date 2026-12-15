@@ -28,9 +28,9 @@ export const SITE = {
    */
   giscus: {
     repo: 'ChunyuPCY/pixel-desk',
-    repoId: '',
-    category: 'Comments',
-    categoryId: '',
+    repoId: 'R_kgDOWT9y1w',
+    category: 'Announcements',
+    categoryId: 'DIC_kwDOWT9y184DNgUJ',
     mapping: 'pathname',
   },
   nav: [
