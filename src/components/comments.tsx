@@ -11,7 +11,7 @@ export function Comments({ locale }: { locale: Locale }) {
   const router = useRouter();
   const containerRef = useRef<HTMLDivElement>(null);
   const path = stripBase(router.path || '/');
-  const configured = Boolean(SITE.giscus.repoId && SITE.giscus.categoryId);
+  const configured = Boolean(SITE.giscus.enabled && SITE.giscus.repoId && SITE.giscus.categoryId);
 
   useEffect(() => {
     const container = containerRef.current;

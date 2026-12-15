@@ -23,10 +23,13 @@ export const SITE = {
   },
   /**
    * giscus comments (GitHub Discussions).
-   * Fill repoId / categoryId from https://giscus.app after installing the giscus app
-   * on the repository. When empty, the comment section shows a friendly placeholder.
+   * IDs are already bound to ChunyuPCY/pixel-desk (Announcements category).
+   * Flip `enabled` to true AFTER installing the giscus GitHub App on the repo:
+   * https://github.com/apps/giscus
+   * While disabled, the comment section shows a friendly placeholder.
    */
   giscus: {
+    enabled: false,
     repo: 'ChunyuPCY/pixel-desk',
     repoId: 'R_kgDOWT9y1w',
     category: 'Announcements',

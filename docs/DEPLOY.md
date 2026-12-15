@@ -39,18 +39,19 @@ node scripts/serve-pages.mjs       # http://localhost:4173/pixel-desk/
 
 ## 评论（giscus）
 
-1. 仓库公开，并开启 Discussions（已开启；Settings → Features → Discussions）
+1. 仓库公开并开启 Discussions（已完成）
 2. 在 https://github.com/apps/giscus 安装 giscus App 到 `ChunyuPCY/pixel-desk`（需要仓库 owner 在网页上点安装，API 无法代做）
-3. 新建/选用一个讨论分类（推荐 Announcements 类型，只有维护者/giscus 能创建新讨论；当前配置用 `Announcements`）
-4. 在 https://giscus.app 填入仓库，拿到 `repoId` 与 `categoryId`（或用 GitHub GraphQL 查询）
-5. 把它们填入 `src/config/site.ts` 的 `SITE.giscus`（`repoId`、`category`、`categoryId`），提交推送即可生效
+3. giscus 的绑定参数已经准备好并写入 `src/config/site.ts`：
+   - `repoId`: `R_kgDOWT9y1w`
+   - `category`: `Announcements`（`DIC_kwDOWT9y184DNgUJ`，只有维护者与 giscus App 可以建帖）
+4. **安装完 giscus App 后把 `SITE.giscus.enabled` 改为 `true` 并推送**（当前是 `false`，页面显示占位提示，避免在 App 未安装时出现 giscus 的报错 iframe）
 
 说明：
 
 - 评论按 `data-mapping="pathname"` 映射，中英文文章各自对应一条 Discussion
 - 主题通过 `public/giscus-pixel.css` 自定义，giscus 在 iframe 中运行，`data-theme` 使用绝对 URL：`https://chunyupcy.github.io/pixel-desk/giscus-pixel.css?v=1`
 - `Comments` 组件在文章页底部，`.giscus` 内由客户端注入 `https://giscus.app/client.js`
-- 未配置 `repoId/categoryId` 时会显示友好的占位提示（当前状态），不会报错
+- 若以后更换讨论分类或仓库：在 GraphQL 查询新的 categoryId 并更新 `SITE.giscus` 即可
 - 国内网络访问 giscus（依赖 GitHub）可能较慢；组件已隔离，可在未来替换成 Waline 等方案
 
 ## 自定义域名 / 迁移注意

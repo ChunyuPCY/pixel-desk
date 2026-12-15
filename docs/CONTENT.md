@@ -73,3 +73,5 @@ pnpm new:post --slug my-new-post --category terminal --locale zh --title "标题
 
 `src/config/site.ts`：站点名、描述、作者昵称/头像/简介/所在地、GitHub、giscus 配置、导航。
 占位资料：显示名 `ChunyuPCY`、头像来自 GitHub（`public/images/avatar.webp` + `avatar.png`）、所在地苏州、简介为初始占位；随时可替换 `public/images/avatar.*` 与 `SITE.author` 文案。
+
+评论开关：`SITE.giscus.enabled`；安装 giscus App 前保持 `false`，安装后改为 `true` 即可，详见 [DEPLOY.md](DEPLOY.md)。

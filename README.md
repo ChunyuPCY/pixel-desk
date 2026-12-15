@@ -82,7 +82,7 @@ pixel-desk/
 
 ## 接下来可以做的事
 
-- [ ] 在 GitHub 仓库安装 [giscus App](https://github.com/apps/giscus)，评论区即可启用（页面已接入，当前显示占位提示）
+- [ ] 在 GitHub 仓库安装 [giscus App](https://github.com/apps/giscus)，然后把 `src/config/site.ts` 的 `SITE.giscus.enabled` 改为 `true`（repoId/categoryId 已填好，当前显示占位提示）
 - [ ] 补充个人简介 / 头像 / 社交链接（`src/config/site.ts`）
 - [ ] 写更多文章、补英文翻译
 - [ ] 用 Figma MCP 把 `design/README.md` 里的页面结构落成 Figma 文件
