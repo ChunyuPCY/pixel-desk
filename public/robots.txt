@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chunyupcy.github.io/pixel-desk/sitemap.xml

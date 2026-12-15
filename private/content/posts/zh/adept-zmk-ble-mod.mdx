@@ -1,0 +1,77 @@
+---
+title: 把 Ploopy Adept 改成 ZMK 蓝牙轨迹球
+date: '2026-12-10'
+category: keyboard
+tags: [ZMK, 轨迹球, 硬件改造, BLE]
+summary: 6 个按键、44.45mm 台球、PMW-3360 传感器，还有一条自己接出来的 BLE 链路：这是我给 Adept 做的 3-pin 无线改造。
+cover: /images/photos/desk-01-pixel.webp
+coverAlt: 桌面实拍像素化：左右两半 KEYPOINT 键盘与中间的 Adept 轨迹球
+translationKey: adept-zmk-ble-mod
+featured: true
+---
+
+桌面中间那颗黑色大方块就是 **Ploopy Adept**。原版走 QMK + USB-C，是一只有线轨迹球；我把它改成了 **ZMK + BLE**，现在它和两半 KEYPOINT 一起，构成我每天不用挪手的输入组合。
+
+## 为什么要改
+
+原因很直接：桌面上不想再多一根线，而且我想让轨迹球和键盘共享同一套 ZMK 工作流——同一份 keymap 概念、同一套层、同一套宏。
+
+Adept 本身是开源硬件，RP2040 + PMW-3360 + 六颗 Omron D2LS 微动的结构很清楚，这给改造留了很大空间：
+
+- **传感器**：PMW-3360，最高 12000 CPI，原厂球体 44.45mm（1.75 英寸）
+- **主控**：原版 RP2040，改造后换成支持 BLE 的 3-pin 方案
+- **按键**：上排 4 键（0–3），下排左右键（4、5），加起来 6 个
+- **支撑**：三颗 MR63ZZ 轴承 + 四个圆形摩擦垫
+
+> 提醒：拆机前先备份原厂固件，3D 打印外壳的卡扣比较脆，撬的时候慢一点。
+
+打开实验室的 [Adept 3D 爆炸图](/lab/adept)，可以看到这些零件在装配里的位置。
+
+## 指针加速曲线
+
+ZMK 的 `&pointer_accel` 放在 `boards/shields/adept/adept_board.overlay` 里。我现在的参数是 1.0× 起步、快速甩动最高 3.0×：
+
+```dts
+&pointer_accel {
+    sensitivity = <800>;
+    max-factor = <3000>;
+    speed-threshold = <900>;
+    speed-max = <1800>;
+    min-factor = <1000>;
+};
+```
+
+数值是千分比：`1000 = 1.0×`。如果觉得甩动太飘，就把 `max-factor` 降到 `2000`；觉得加速来得太早，就把 `speed-threshold` 提到 `1200`。调完要重新构建并刷入固件。
+
+## 滚动层与组合键
+
+我保留了两套进入滚动层的方式：
+
+| 操作 | 触发方式 | 效果 |
+| --- | --- | --- |
+| 临时滚动 | 长按键 3 | 球体变成滚轮，松手回到鼠标层 |
+| 锁定滚动 | 键 2 + 键 3 | 永久进入滚动层，按键 3 返回 |
+| 中键 | 左键 + 右键（4 + 5） | MB3 |
+| ESC | 键 0 + 键 1 | 发送 ESC |
+| 关闭标签页 | 键 1 + 键 2 | Ctrl+W |
+| 切换应用 | 键 0 + 键 4 | Alt+Tab |
+
+滚动层里，键 0 / 1 / 2 分别是播放暂停、音量减、音量加——轨迹球负责滚，三个键负责媒体控制。
+
+## KeyBeacon：让主机知道轨迹球在干嘛
+
+固件里还挂了 [KeyBeacon](https://github.com/ykiewang/keybeacon) 模块，通过蓝牙把当前层、按住修饰键、连接状态和电量发给桌面端。这样即使轨迹球没有屏幕，也能在 KeyBeacon 的 app 里看到它现在处在 Mouse 还是 Scroll 层。
+
+```dts
+&keybeacon {
+    status = "okay";
+};
+```
+
+## 下一步
+
+- 用 [实验室里的爆炸图](/lab/adept) 对照每个零件的位置
+- 把加速曲线再调稳一点，目标是在 4K 屏上也能一次精准点到标签页关闭按钮
+- 给键帽换一套更搭马卡龙键帽的配色
+
+配置都在我的仓库里：[ChunyuPCY/zmk-config-adept](https://github.com/ChunyuPCY/zmk-config-adept)。

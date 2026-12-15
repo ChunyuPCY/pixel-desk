@@ -1,0 +1,17 @@
+node_modules
+dist
+.env*
+*.tsbuildinfo
+.cache
+.DS_Store
+*.pem
+
+# test / tooling artifacts
+coverage
+playwright-report
+test-results
+.vercel
+.wrangler
+
+# keep local scratch out of the repo
+*.log

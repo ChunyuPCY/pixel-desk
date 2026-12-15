@@ -1,0 +1,71 @@
+---
+title: 我的终端工具箱：少装插件，多顺一点手
+date: '2026-12-06'
+category: terminal
+tags: [CLI, TUI, dotfiles, Neovim]
+summary: 不追求把终端塞满，只留下每天真正会敲到的工具：shell、Neovim、搜索、Git 和一个会放歌的 TUI。
+translationKey: terminal-toolbox
+featured: false
+---
+
+我用终端的时间比用任何图形化软件都长，所以工具箱的原则只有两条：**启动要快**，**快捷键要能变成肌肉记忆**。下面是我现在每天都会碰到的几样东西。
+
+## Shell 与提示符
+
+主力是 zsh，配一个不抢戏的提示符：只显示当前目录、Git 分支和上一条命令的耗时。配置按主题拆成几个小文件，用 [dotbot](https://github.com/ChunyuPCY/dotfiles-dotbot) 做软链接，换机器时一条命令就能恢复。
+
+```bash
+# ~/.zshrc 里只留真正常用的别名
+alias gs='git status -sb'
+alias gd='git diff'
+alias ll='eza -lah --group-directories-first'
+alias lg='lazygit'
+```
+
+## 搜索与跳转
+
+真正提升效率的不是花哨的插件，而是把「找文件」和「搜内容」拆开：
+
+| 需求 | 工具 | 习惯 |
+| --- | --- | --- |
+| 按文件名找 | `fd` | 默认忽略 `.gitignore`，比 `find` 顺手太多 |
+| 搜代码内容 | `rg` | 先 `rg -l` 拿文件列表，再决定打开哪个 |
+| 模糊选文件 | `fzf` | 和 `fd`、`rg` 管道组合 |
+| 最近目录 | `zoxide` | `z desk` 直接跳到项目根目录 |
+
+```bash
+# 在项目里快速找一篇 mdx 并打开
+nvim "$(fd -e mdx | fzf --preview 'bat --color=always {}')"
+```
+
+## Neovim：从 kickstart 开始
+
+配置基于 [nvim-kickstart](https://github.com/ChunyuPCY/nvim-kickstart) 改出来的，没有推翻重写。LSP、Treesitter、Telescope 都是够用就好，最近把重点放在减少插件数量和启动时间上。
+
+```lua
+-- 保持 <leader> 为空格，顺手最重要
+vim.g.mapleader = ' '
+
+-- 保存时自动格式化，但关掉没装 formatter 的文件类型
+vim.api.nvim_create_autocmd('BufWritePre', {
+  callback = function(args)
+    pcall(vim.lsp.buf.format, { bufnr = args.buf })
+  end,
+})
+```
+
+## 一个会放歌的 TUI
+
+除了开发工具，我也写了一个叫 [TMPlayer](https://github.com/ChunyuPCY/TMPlayer) 的小工具：用 Rust 写的终端音乐播放器，可以播放本地音频，也能通过 MPRIS 控制正在播放的音乐。写代码的时候把它挂在另一个 tab 里，切歌不用离开键盘。
+
+```bash
+tmplayer ~/Music
+```
+
+## 让终端好看一点
+
+桌面是像素风，终端配色也跟着统一：背景用奶油纸色 `#efe9da`，前景是炭黑 `#25262a`，强调色用键帽上的粉、蓝、薄荷。为了可读性，代码块在博客里走深色主题，终端截图则保留浅色。
+
+## 小结
+
+工具箱这件事没有终点，但可以有一个停顿点：**每一个留在配置里的工具，都应该能说出它解决了什么问题**。其他的，删掉就好。

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>404 · pixel-desk</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #efe9da;
+        --cream: #f7f3e8;
+        --ink: #25262a;
+        --pink: #f2b5c0;
+        --sky: #a9d3df;
+        --butter: #e8cf9f;
+        --tomato: #e4554d;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background-color: var(--paper);
+        background-image:
+          linear-gradient(to right, rgba(37, 38, 42, 0.05) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(37, 38, 42, 0.05) 1px, transparent 1px);
+        background-size: 16px 16px;
+        color: var(--ink);
+        font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+      }
+      .window {
+        width: min(560px, 100%);
+        border: 2px solid var(--ink);
+        background: var(--cream);
+        box-shadow: 6px 6px 0 0 var(--ink);
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        border-bottom: 2px solid var(--ink);
+        background: var(--butter);
+        padding: 6px 10px;
+        font-family: 'Courier New', monospace;
+        font-size: 11px;
+        letter-spacing: 0.06em;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border: 2px solid var(--ink);
+        background: var(--cream);
+      }
+      .body {
+        padding: 28px 24px 30px;
+      }
+      .code {
+        display: inline-block;
+        border: 2px solid var(--ink);
+        background: var(--pink);
+        padding: 2px 10px;
+        font-family: 'Courier New', monospace;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        box-shadow: 4px 4px 0 0 var(--ink);
+      }
+      h1 {
+        margin: 20px 0 10px;
+        font-size: 30px;
+        line-height: 1.35;
+      }
+      p {
+        margin: 0 0 22px;
+        color: #3b3d44;
+        line-height: 1.8;
+      }
+      a {
+        display: inline-block;
+        border: 2px solid var(--ink);
+        background: var(--ink);
+        color: var(--cream);
+        padding: 8px 16px;
+        text-decoration: none;
+        box-shadow: 4px 4px 0 0 var(--tomato);
+      }
+      a:active {
+        transform: translate(3px, 3px);
+        box-shadow: 1px 1px 0 0 var(--tomato);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="window">
+      <div class="bar">
+        <span class="dot" style="background: var(--pink)"></span>
+        <span class="dot" style="background: var(--sky)"></span>
+        <span class="dot" style="background: var(--cream)"></span>
+        <span style="margin-left: 6px">PIXEL-DESK / 404.ERR</span>
+      </div>
+      <div class="body">
+        <span class="code">ERROR 404</span>
+        <h1>这个地址不在桌面上</h1>
+        <p>可能是键位按错了，或者链接已经搬走。回到首页重新出发吧。</p>
+        <a href="/pixel-desk/">← 回到 pixel-desk 首页</a>
+      </div>
+    </main>
+  </body>
+</html>
